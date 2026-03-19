@@ -1,0 +1,54 @@
+<div class="vendor-container">
+  <h1>Vendor Dashboard</h1>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    @for (stat of stats; track stat.label) {
+      <div class="stat-card glass-card align-center justify-center flex-column">
+        <h3>{{ stat.label }}</h3>
+        <p class="stat-value">{{ stat.value }}</p>
+      </div>
+    }
+  </div>
+
+  <div class="inventory-section glass-card">
+    <div class="section-header flex-row justify-between align-center">
+      <h2>Inventory Management</h2>
+      <button class="btn-primary">
+        <span class="material-icons">add</span> Add Product
+      </button>
+    </div>
+
+    <div class="table-responsive">
+      <table class="glass-table">
+        <thead>
+          <tr>
+            <th>Product ID</th>
+            <th>Name</th>
+            <th>Stock</th>
+            <th>Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of inventory; track item.id) {
+            <tr>
+              <td>{{ item.id }}</td>
+              <td>{{ item.name }}</td>
+              <td>
+                <span class="stock-badge" [class.out-of-stock]="item.stock === 0">
+                  {{ item.stock > 0 ? item.stock : 'Out of Stock' }}
+                </span>
+              </td>
+              <td>{{ item.price }}</td>
+              <td>
+                <button class="btn-icon"><span class="material-icons">edit</span></button>
+                <button class="btn-icon text-danger"><span class="material-icons">delete</span></button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

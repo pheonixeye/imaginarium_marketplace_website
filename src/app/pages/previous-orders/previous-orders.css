@@ -1,0 +1,47 @@
+.orders-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+h1 {
+  color: var(--primary);
+  margin-bottom: 2rem;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.order-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.order-header h3 { margin: 0; color: var(--text-primary); font-size: 1.25rem; }
+.order-header p { margin: 0.5rem 0 0 0; color: var(--text-secondary); }
+
+.order-details {
+  border-top: 1px solid var(--surface-border);
+  padding-top: 1rem;
+}
+
+.order-details p { margin: 0; color: var(--text-primary); }
+.order-details strong { color: var(--text-secondary); }
+
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  background: rgba(255, 138, 0, 0.2);
+  color: var(--primary);
+}
+
+.status-badge.delivered {
+  background: rgba(0, 230, 118, 0.2);
+  color: var(--tertiary);
+}

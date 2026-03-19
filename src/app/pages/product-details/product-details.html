@@ -1,0 +1,48 @@
+<div class="product-details-layout">
+  <!-- Image Gallery -->
+  <div class="gallery-container glass-card">
+    <div class="main-image">
+      <img [src]="selectedImage" [alt]="product.title">
+    </div>
+    <div class="thumbnail-list">
+      @for (img of images; track img) {
+        <div class="thumbnail" 
+             [class.active]="selectedImage === img"
+             (click)="selectedImage = img">
+          <img [src]="img" alt="Thumbnail">
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Product Info -->
+  <div class="info-container glass-card">
+    <h1 class="product-title">{{ product.title }}</h1>
+    <p class="vendor">Sold by: <span>{{ product.vendor }}</span></p>
+    
+    <div class="price-box">
+      <span class="current-price">{{ product.price }}</span>
+      <span class="original-price">{{ product.originalPrice }}</span>
+    </div>
+
+    <p class="description">{{ product.description }}</p>
+
+    <div class="specs">
+      <h3>Specifications</h3>
+      <ul>
+        @for (spec of product.specs; track spec.label) {
+          <li><strong>{{ spec.label }}:</strong> {{ spec.value }}</li>
+        }
+      </ul>
+    </div>
+
+    <div class="action-buttons">
+      <button class="btn-primary">
+        <span class="material-icons">add_shopping_cart</span> Add to Cart
+      </button>
+      <button class="btn-icon wishlist-btn">
+        <span class="material-icons">favorite_border</span>
+      </button>
+    </div>
+  </div>
+</div>

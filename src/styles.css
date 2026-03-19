@@ -1,0 +1,179 @@
+:root {
+  /* DARK THEME DEFAULTS */
+  --primary: #FF8A00;
+  --primary-glow: rgba(255, 138, 0, 0.4);
+  --tertiary: #00E676;
+  --tertiary-glow: rgba(0, 230, 118, 0.4);
+  --bg-color: #121212;
+  --surface: rgba(35, 35, 35, 0.6);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --radial-bg-center: rgba(255, 107, 0, 0.12);
+  --radial-bg-edge: rgba(0, 255, 102, 0.1);
+}
+
+:root[data-theme="light"] {
+  /* LIGHT THEME OVERRIDES */
+  --primary: #E65100;
+  --primary-glow: rgba(230, 81, 0, 0.3);
+  --tertiary: #00B248;
+  --tertiary-glow: rgba(0, 178, 72, 0.3);
+  --bg-color: #F8F9FA;
+  --surface: rgba(255, 255, 255, 0.75);
+  --surface-border: rgba(0, 0, 0, 0.1);
+  --text-primary: #121212;
+  --text-secondary: rgba(0, 0, 0, 0.65);
+  --radial-bg-center: rgba(230, 81, 0, 0.08);
+  --radial-bg-edge: rgba(0, 178, 72, 0.06);
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background-color: var(--bg-color);
+  background-image: 
+    radial-gradient(circle at 10% 10%, var(--radial-bg-center), transparent 35%),
+    radial-gradient(circle at 90% 90%, var(--radial-bg-edge), transparent 35%),
+    radial-gradient(circle at 50% 50%, rgba(255, 107, 0, 0.03), transparent 60%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: 'Inter', 'Roboto', sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Glassmorphism Generic Card */
+.glass-card {
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  padding: 1.5rem;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 45px var(--primary-glow);
+  border-color: rgba(255, 138, 0, 0.3);
+}
+
+/* Base Generic Flex & Grid Utils */
+.flex-column { display: flex; flex-direction: column; }
+.flex-row { display: flex; flex-direction: row; }
+.align-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.gap-1 { gap: 1rem; }
+.gap-2 { gap: 2rem; }
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #FF8A00 0%, #E65100 100%);
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px var(--primary-glow);
+  transition: transform 0.2s, filter 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.05);
+  filter: brightness(1.2);
+}
+
+.btn-tertiary {
+  background: linear-gradient(135deg, #00E676 0%, #00B248 100%);
+  color: #000;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px var(--tertiary-glow);
+  transition: transform 0.2s, filter 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-tertiary:hover {
+  transform: translateY(-2px) scale(1.05);
+  filter: brightness(1.2);
+}
+
+.btn-danger {
+  background: transparent;
+  color: #ff4444;
+  border: 1px solid #ff4444;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-danger:hover {
+  background: rgba(255, 68, 68, 0.1);
+  box-shadow: 0 0 10px rgba(255, 68, 68, 0.3);
+}
+
+.btn-icon {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.btn-icon:hover {
+  background: var(--surface-border);
+}
+
+/* Forms */
+.glass-input {
+  background: var(--surface-border);
+  border: 1px solid var(--surface-border);
+  color: var(--text-primary);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  width: 100%;
+  transition: all 0.3s;
+  box-sizing: border-box;
+}
+
+.glass-input:focus {
+  outline: none;
+  background: var(--surface);
+  border-color: var(--primary);
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+/* Generic utility link */
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover {
+  color: var(--tertiary);
+}
+
+/* Reset Lists */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}

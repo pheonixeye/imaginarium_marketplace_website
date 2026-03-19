@@ -1,0 +1,26 @@
+<div class="homepage-container">
+  <section class="hero-header glass-card">
+    <h1>Welcome to Imaginarium Marketplace</h1>
+    <p>Discover the best items or search by uploading an image!</p>
+    <button class="btn-primary" style="margin-top: 1rem;">Shop Now</button>
+  </section>
+
+  <h2 class="section-title">Latest Offers</h2>
+  
+  <div class="offers-grid">
+    @for (offer of offers; track offer.title) {
+      <article class="glass-card offer-card">
+        <div class="card-img-wrapper">
+          <img [src]="offer.img" [alt]="offer.title">
+        </div>
+        <div class="card-content flex-column gap-1">
+          <h3 class="card-title">{{ offer.title }}</h3>
+          <p class="card-price">{{ offer.price }}</p>
+          <button class="btn-primary align-center justify-center">
+            <span class="material-icons">add_shopping_cart</span> Add to Cart
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+</div>

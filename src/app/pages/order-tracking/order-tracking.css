@@ -1,0 +1,77 @@
+.tracking-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.header {
+  border-bottom: 1px solid var(--surface-border);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.header h2 { margin: 0; color: var(--primary); }
+.header p { margin: 0.5rem 0 0 0; color: var(--text-secondary); }
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-step {
+  display: flex;
+  min-height: 80px;
+}
+
+.step-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 1.5rem;
+  width: 24px;
+}
+
+.circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface-border);
+  border: 2px solid var(--text-secondary);
+  z-index: 2;
+  transition: all 0.3s;
+}
+
+.line {
+  width: 2px;
+  flex: 1;
+  background: var(--surface-border);
+  margin-top: 4px;
+  margin-bottom: 4px;
+  transition: all 0.3s;
+}
+
+.step-content {
+  padding-bottom: 2rem;
+}
+
+.step-content h3 { margin: 0 0 0.5rem 0; color: var(--text-secondary); font-size: 1.1rem; }
+.step-content p { margin: 0; color: var(--text-secondary); font-size: 0.9rem; }
+
+/* States */
+.timeline-step.completed .circle {
+  background: var(--tertiary);
+  border-color: var(--tertiary);
+  box-shadow: 0 0 10px var(--tertiary-glow);
+}
+.timeline-step.completed .line {
+  background: var(--tertiary);
+}
+.timeline-step.completed .step-content h3 { color: var(--text-primary); }
+
+.timeline-step.active .circle {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 15px var(--primary-glow);
+  transform: scale(1.2);
+}
+.timeline-step.active .step-content h3 { color: var(--primary); font-weight: bold; }

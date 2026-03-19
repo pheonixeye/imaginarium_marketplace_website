@@ -1,0 +1,29 @@
+<div class="categories-container">
+  <h1>Browse by Category</h1>
+
+  <!-- Recursive Template -->
+  <ng-template #categoryTree let-nodes="nodes" let-level="level">
+    <ul class="cat-list class-level-{{level}}">
+      @for (node of nodes; track node.id) {
+        <li>
+          <div class="cat-node glass-card" (click)="toggleNode(node, $event)" [class.has-children]="node.subcategories?.length">
+            <span class="cat-title">{{ node.name }}</span>
+            @if (node.subcategories?.length) {
+              <span class="material-icons expand-icon" [class.rotated]="node.expanded">expand_more</span>
+            }
+          </div>
+          
+          @if (node.subcategories?.length && node.expanded) {
+            <div class="nested-tree">
+              <ng-container *ngTemplateOutlet="categoryTree; context:{ nodes: node.subcategories, level: level + 1 }"></ng-container>
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  </ng-template>
+
+  <div class="tree-root">
+    <ng-container *ngTemplateOutlet="categoryTree; context:{ nodes: categories(), level: 1 }"></ng-container>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+{
+  "locale": "ar",
+  "translations": {
+    "appTitle": "مرحباً، {$INTERPOLATION}",
+    "imageSearchBtn": "البحث بالصور"
+  }
+}

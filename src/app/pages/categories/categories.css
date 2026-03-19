@@ -1,0 +1,60 @@
+.categories-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+h1 {
+  color: var(--primary);
+  margin-bottom: 2rem;
+}
+
+.cat-list {
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nested-tree {
+  padding-left: 1.5rem;
+  margin-top: 0.5rem;
+  border-left: 2px solid rgba(255, 138, 0, 0.2);
+}
+
+.cat-node {
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cat-node:hover {
+  background: rgba(255, 138, 0, 0.1);
+  box-shadow: 0 4px 15px var(--primary-glow);
+}
+
+.cat-node:not(.has-children) {
+  border-color: rgba(0, 230, 118, 0.3); /* Tertiary color for leaf nodes */
+}
+.cat-node:not(.has-children):hover {
+  background: rgba(0, 230, 118, 0.1);
+  box-shadow: 0 4px 15px var(--tertiary-glow);
+}
+
+.cat-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.expand-icon {
+  color: var(--text-secondary);
+  transition: transform 0.3s ease;
+}
+
+.expand-icon.rotated {
+  transform: rotate(180deg);
+  color: var(--primary);
+}

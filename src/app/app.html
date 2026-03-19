@@ -1,0 +1,62 @@
+<div class="app-layout">
+  <!-- Native Sidebar -->
+  <aside class="native-sidebar glass-card" [class.open]="sidebarOpen()">
+    <div class="sidebar-header">
+      <h2>Imaginarium</h2>
+    </div>
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a [routerLink]="['/', lang()]" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeSidebar()">Home</a></li>
+        <li><a [routerLink]="['/', lang(), 'categories']" routerLinkActive="active" (click)="closeSidebar()">Categories</a></li>
+        <li><a [routerLink]="['/', lang(), 'products']" routerLinkActive="active" (click)="closeSidebar()">Products</a></li>
+        <li><a [routerLink]="['/', lang(), 'cart']" routerLinkActive="active" (click)="closeSidebar()">Cart</a></li>
+        <li><a [routerLink]="['/', lang(), 'wishlist']" routerLinkActive="active" (click)="closeSidebar()">Wishlist</a></li>
+        <li><a [routerLink]="['/', lang(), 'profile']" routerLinkActive="active" (click)="closeSidebar()">Profile</a></li>
+        <li><a [routerLink]="['/', lang(), 'orders']" routerLinkActive="active" (click)="closeSidebar()">Orders</a></li>
+        <li><a [routerLink]="['/', lang(), 'vendor']" routerLinkActive="active" (click)="closeSidebar()">Vendor Panel</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="#" (click)="switchLanguage('en', $event); closeSidebar()" [class.active]="lang() === 'en'">English</a> | 
+      <a href="#" (click)="switchLanguage('ar', $event); closeSidebar()" [class.active]="lang() === 'ar'">العربية</a>
+    </div>
+  </aside>
+
+  <!-- Overlay to close sidebar on mobile -->
+  @if (sidebarOpen()) {
+    <div class="sidebar-overlay" (click)="closeSidebar()"></div>
+  }
+
+  <div class="main-content">
+    <!-- Native Header -->
+    <header class="native-header glass-card">
+      <div class="flex-row align-center gap-1">
+        <button class="btn-icon menu-btn" (click)="toggleSidebar()">
+          <span class="material-icons">menu</span>
+        </button>
+        <span class="app-title" i18n="@@appTitle">{{ title() }}</span>
+      </div>
+      
+      <div class="header-actions">
+        <button class="btn-icon" (click)="toggleTheme()">
+          <span class="material-icons">{{ theme() === 'dark' ? 'light_mode' : 'dark_mode' }}</span>
+        </button>
+
+        <button class="btn-tertiary" (click)="fileInput.click()">
+          <span class="material-icons">image_search</span>
+          <span i18n="@@imageSearchBtn" class="search-txt">Image Search</span>
+        </button>
+        <input #fileInput type="file" style="display:none" accept="image/*" />
+
+        <button class="btn-icon header-cart" [routerLink]="['/', lang(), 'cart']">
+          <span class="material-icons">shopping_cart</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Router Outlet -->
+    <main class="page-container">
+      <router-outlet />
+    </main>
+  </div>
+</div>

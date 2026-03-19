@@ -1,0 +1,149 @@
+.products-layout {
+  display: flex;
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.filters-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  align-self: flex-start;
+  position: sticky;
+  top: 2rem;
+}
+
+.filters-sidebar h3 {
+  color: var(--primary);
+  margin-top: 0;
+  border-bottom: 1px solid var(--surface-border);
+  padding-bottom: 1rem;
+}
+
+.filter-group {
+  margin-bottom: 1.5rem;
+}
+
+.filter-group h4 {
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.filter-group ul li {
+  margin-bottom: 0.5rem;
+}
+
+/* Custom Checkbox */
+.custom-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+.custom-checkbox input {
+  accent-color: var(--primary);
+}
+
+.glass-slider {
+  width: 100%;
+  accent-color: var(--primary);
+}
+
+/* Grid */
+.products-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  align-content: flex-start;
+}
+
+.product-card {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.product-img {
+  height: 200px;
+  overflow: hidden;
+}
+
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-img img {
+  transform: scale(1.1);
+}
+
+.product-info {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.product-info h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+}
+
+.vendor-name {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--tertiary);
+}
+
+.add-cart-btn {
+  background: var(--surface-border);
+  color: var(--primary);
+  border: 1px solid var(--primary-glow);
+}
+.add-cart-btn:hover {
+  background: var(--primary-glow);
+  color: #fff;
+}
+
+.mobile-filter-toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .products-layout {
+    flex-direction: column;
+  }
+  
+  .mobile-filter-toggle {
+    display: inline-flex;
+    align-self: flex-start;
+  }
+
+  .filters-sidebar {
+    display: none; /* Hidden by default on mobile */
+    width: 100%;
+    position: static;
+  }
+
+  .filters-sidebar.open {
+    display: block; /* Show when toggled */
+    animation: fadeIn 0.3s ease;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

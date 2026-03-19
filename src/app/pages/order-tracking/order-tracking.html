@@ -1,0 +1,25 @@
+<div class="tracking-container">
+  <div class="glass-card">
+    <div class="header">
+      <h2>Track Order #ORD-5678</h2>
+      <p>Estimated Delivery: Nov 10, 2025</p>
+    </div>
+    
+    <div class="timeline">
+      @for (step of steps; track step.label; let i = $index) {
+        <div class="timeline-step" [class.completed]="i <= progress" [class.active]="i === progress">
+          <div class="step-indicator">
+            <div class="circle"></div>
+            @if (i < steps.length - 1) {
+              <div class="line"></div>
+            }
+          </div>
+          <div class="step-content">
+            <h3>{{ step.label }}</h3>
+            <p>{{ step.desc }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

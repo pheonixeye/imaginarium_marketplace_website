@@ -1,0 +1,21 @@
+<div class="wishlist-container">
+  <h1>My Wishlist</h1>
+  
+  <div class="wishlist-grid">
+    @for (item of wishlistItems; track item.id) {
+      <article class="glass-card wishlist-card">
+        <div class="card-img">
+          <img [src]="item.img" [alt]="item.title">
+        </div>
+        <div class="card-info">
+          <h3>{{ item.title }}</h3>
+          <p class="price">{{ item.price }}</p>
+          <div class="actions flex-row justify-between">
+            <button class="btn-primary"><span class="material-icons">shopping_cart</span> Add</button>
+            <button class="btn-icon text-danger"><span class="material-icons">delete</span></button>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</div>

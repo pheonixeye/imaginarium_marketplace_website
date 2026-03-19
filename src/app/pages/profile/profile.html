@@ -1,0 +1,31 @@
+<div class="profile-container">
+  @if (auth.user$ | async; as user) {
+    <div class="user-card glass-card align-center flex-column">
+      <div class="avatar">
+        <span class="material-icons">account_circle</span>
+      </div>
+      <h2>{{ user.displayName || 'Marketplace User' }}</h2>
+      <p class="email">{{ user.email }}</p>
+      <button class="btn-danger" style="margin-top: 1rem;" (click)="auth.logout()">Logout</button>
+    </div>
+  } @else {
+    <div class="login-card glass-card align-center flex-column">
+      <h2>Sign In</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 2rem;">Access your profile, orders, and wishlist</p>
+      <button class="btn-primary" (click)="auth.loginWithGoogle()">
+        <span class="material-icons">login</span> Sign in with Google
+      </button>
+    </div>
+  }
+
+  <div class="profile-links">
+    <a routerLink="../orders" class="link-card glass-card">
+      <span class="material-icons">receipt_long</span>
+      <h3>My Orders</h3>
+    </a>
+    <a routerLink="../wishlist" class="link-card glass-card">
+      <span class="material-icons">favorite</span>
+      <h3>Wishlist</h3>
+    </a>
+  </div>
+</div>

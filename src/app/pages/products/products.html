@@ -1,0 +1,52 @@
+<div class="products-layout">
+  <!-- Mobile Filter Toggle Button -->
+  <button class="btn-primary mobile-filter-toggle" (click)="filtersOpen = !filtersOpen">
+    <span class="material-icons">filter_list</span>
+    {{ filtersOpen ? 'Hide Filters' : 'Show Filters' }}
+  </button>
+
+  <!-- Filters Sidebar -->
+  <aside class="filters-sidebar glass-card" [class.open]="filtersOpen">
+    <h3>Filters</h3>
+    <div class="filter-group">
+      <h4>Category</h4>
+      <ul>
+        @for (cat of categories; track cat) {
+          <li>
+            <label class="custom-checkbox">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              {{ cat }}
+            </label>
+          </li>
+        }
+      </ul>
+    </div>
+    
+    <div class="filter-group">
+      <h4>Price Range</h4>
+      <input type="range" min="0" max="2000" class="glass-slider">
+    </div>
+
+    <button class="btn-primary" style="width:100%; margin-top: 1rem;">Apply Filters</button>
+  </aside>
+
+  <!-- Product Grid -->
+  <div class="products-grid">
+    @for (product of products; track product.id) {
+      <article class="glass-card product-card">
+        <div class="product-img">
+          <img [src]="product.img" [alt]="product.title">
+        </div>
+        <div class="product-info">
+          <h3>{{ product.title }}</h3>
+          <p class="vendor-name">by {{ product.vendor }}</p>
+          <div class="price-action flex-row justify-between align-center">
+            <span class="price">{{ product.price }}</span>
+            <button class="btn-icon add-cart-btn"><span class="material-icons">add_shopping_cart</span></button>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</div>
